@@ -1,0 +1,58 @@
+{
+  "video_offset": 0.0,
+  "scenes": [
+    {
+      "id": "intro",
+      "title": "Small moments, real care days",
+      "narration": "Every day, pet lovers scroll past rescue pets most likely to be overlooked. PawFund turns that moment into real care days, with two small, explainable models, and zero platform cut on gifts.",
+      "start": 0.0,
+      "voice_duration": 13.008
+    },
+    {
+      "id": "personas",
+      "title": "A different ask for every supporter",
+      "narration": "PawFund is a working static app: no server, no sign up, both models run in the browser. Meet Luna, a senior cat with a seventy nine percent chance of still waiting after a hundred days. Try five synthetic profiles: a new visitor is asked for twenty ringgit, a casual giver ten, a champion fifty.",
+      "start": 13.773,
+      "voice_duration": 20.184
+    },
+    {
+      "id": "ask",
+      "title": "The next-ask policy",
+      "narration": "Start a care moment: a virtual cuddle, quiz, shared story or favourite. The next ask policy scores four amounts, five, ten, twenty and fifty ringgit, and suggests the one with the highest expected net: probability of giving, times the amount left after fees. Every number is explained; you choose any amount.",
+      "start": 34.719,
+      "voice_duration": 19.728
+    },
+    {
+      "id": "checkout",
+      "title": "Sandbox checkout and overflow",
+      "narration": "Checkout is a clearly labelled sandbox. Choose FPX or card, optionally cover the fee, and optionally make it a monthly PawPal. Give twenty ringgit to Ciku, whose campaign needs just ten. The extra ten overflows to Mimi, the next highest risk pet in the queue. The receipt shows gift, fee, net and care days. PawFund keeps zero.",
+      "start": 55.209,
+      "voice_duration": 22.44
+    },
+    {
+      "id": "shelter",
+      "title": "Shelter Console with fresh inputs",
+      "narration": "In the Shelter Console, fresh inputs are scored live. Add a senior dog with a special health need: the same exported model returns an eighty nine percent high priority score, suggests a care day goal, and puts the pet straight into the queue. Every gift lands in a ledger with fees and net. The shelter can simulate a payout to its verified bank account, and download the ledger as C S V.",
+      "start": 78.403,
+      "voice_duration": 22.248
+    },
+    {
+      "id": "lab",
+      "title": "Model Lab and evidence",
+      "narration": "The Model Lab shows the evidence. The overlooked risk model is a logistic regression with T F I D F text features, trained on fourteen thousand nine hundred and ninety three real PetFinder.my listings, validated with five fold Group K Fold by rescuer: R O C A U C zero point seven five two, calibration error one point one percent. The next ask policy is trained on a documented synthetic donor log and evaluated with doubly robust off policy estimation: about one ringgit net per moment, thirty seven percent above a fixed ten ringgit ask.",
+      "start": 104.276,
+      "voice_duration": 33.696
+    },
+    {
+      "id": "money",
+      "title": "Who pays and unit economics",
+      "narration": "The money page answers who pays. Fees come from each gift or an opt in top up. PawFund takes zero from gifts; hosting is sponsored or covered by an optional shelter Pro tool. Both models run on the device, so inference costs zero. Hosting is about twenty five ringgit a month per thousand active users, against a conservative two hundred ringgit net raised: eight times the cost. Next, an eight week pilot and a randomised A B test. Small moments, real care days.",
+      "start": 138.731,
+      "voice_duration": 27.792
+    }
+  ],
+  "end": 168.273,
+  "voice_lead": 0.35,
+  "width": 1920,
+  "height": 1080
+}

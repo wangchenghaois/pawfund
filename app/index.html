@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="PawFund — turn everyday pet-lover micro-moments into verified care days for overlooked pets. A hackathon prototype for PetFinder.my AI Fur Good.">
+  <meta name="theme-color" content="#17332D">
+  <title>PawFund — Small moments, real care days</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%2317332D'/%3E%3Ccircle cx='20' cy='23' r='5' fill='%23F7F3EA'/%3E%3Ccircle cx='32' cy='17' r='5' fill='%23F7F3EA'/%3E%3Ccircle cx='44' cy='23' r='5' fill='%23F7F3EA'/%3E%3Cpath d='M32 28c-8 0-14 6-14 12 0 5 4 8 8 8 2 0 4-1 6-1s4 1 6 1c4 0 8-3 8-8 0-6-6-12-14-12z' fill='%23EF6C4D'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#app">Skip to main content</a>
+
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a class="brand" href="#give" aria-label="PawFund home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="36" height="36">
+            <rect width="48" height="48" rx="14" fill="#17332D"/>
+            <circle cx="15" cy="18" r="3.6" fill="#F7F3EA"/>
+            <circle cx="24" cy="13.5" r="3.6" fill="#F7F3EA"/>
+            <circle cx="33" cy="18" r="3.6" fill="#F7F3EA"/>
+            <path d="M24 21.5c-6 0-10.5 4.5-10.5 9 0 3.8 3 6 6 6 1.6 0 3-.8 4.5-.8s2.9.8 4.5.8c3 0 6-2.2 6-6 0-4.5-4.5-9-10.5-9z" fill="#EF6C4D"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">PawFund</span>
+          <span class="brand-sub">PetFinder.my AI Fur Good · 2027</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary">
+        <a href="#give" data-nav="give">Care Moments</a>
+        <a href="#shelter" data-nav="shelter">Shelter Console</a>
+        <a href="#lab" data-nav="lab">Model Lab</a>
+        <a href="#money" data-nav="money">Where the money goes</a>
+      </nav>
+
+      <div class="header-badges">
+        <span class="sandbox-pill"><span class="dot" aria-hidden="true"></span>Sandbox demo</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="app" tabindex="-1"></main>
+
+  <footer class="site-footer" id="siteFooter">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="32" height="32">
+              <rect width="48" height="48" rx="14" fill="#F7F3EA" fill-opacity="0.12"/>
+              <circle cx="15" cy="18" r="3.6" fill="#F7F3EA"/>
+              <circle cx="24" cy="13.5" r="3.6" fill="#F7F3EA"/>
+              <circle cx="33" cy="18" r="3.6" fill="#F7F3EA"/>
+              <path d="M24 21.5c-6 0-10.5 4.5-10.5 9 0 3.8 3 6 6 6 1.6 0 3-.8 4.5-.8s2.9.8 4.5.8c3 0 6-2.2 6-6 0-4.5-4.5-9-10.5-9z" fill="#EF6C4D"/>
+            </svg>
+          </span>
+          <span class="brand-name">PawFund</span>
+        </div>
+        <p>A hackathon prototype for <a href="https://www.kaggle.com/competitions/petfinder-ai-fur-good" target="_blank" rel="noopener noreferrer">PetFinder.my - AI Fur Good</a>. Built to be copied, audited and improved under MIT (code) and CC BY 4.0 (docs).</p>
+      </div>
+      <div class="footer-col">
+        <h3>Honest disclosures</h3>
+        <ul>
+          <li>Every shelter, pet, supporter, donation and payout shown is <strong>synthetic demo data</strong>.</li>
+          <li>Payments are a <strong>sandbox simulation</strong>. No money moves and no card details are collected.</li>
+          <li>The overlooked-risk model is trained on PetFinder.my's starter dataset, with credit to <a href="https://www.petfinder.my/" target="_blank" rel="noopener noreferrer">PetFinder.my</a>. No raw rows or photos are shipped.</li>
+          <li>The next-ask policy is evaluated on a documented synthetic donor log — a scenario, not field evidence.</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Explore</h3>
+        <ul class="footer-links">
+          <li><a href="#give">Care Moments</a></li>
+          <li><a href="#shelter">Shelter Console</a></li>
+          <li><a href="#lab">Model Lab</a></li>
+          <li><a href="#money">Who pays &amp; unit economics</a></li>
+        </ul>
+        <p class="footer-small">Runs offline in your browser. Demo state stays in this browser's local storage.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2027 PawFund prototype · Code MIT · Docs CC BY 4.0</span>
+      <span>Prioritisation aid only — not a diagnosis, credit score or adoption guarantee.</span>
+    </div>
+  </footer>
+
+  <div id="modalRoot"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/models.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/views-give.js"></script>
+  <script src="js/views-shelter.js"></script>
+  <script src="js/views-lab.js"></script>
+  <script src="js/views-money.js"></script>
+</body>
+</html>

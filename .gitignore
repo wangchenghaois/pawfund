@@ -1,0 +1,27 @@
+# Local-only data and credentials — never commit or redistribute
+data/raw/
+data/processed/
+.env
+*.pem
+kaggle.json
+credentials.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Generated / intermediate media (reproducible with scripts/)
+media/voice/
+media/demo_raw.webm
+media/_demo_titles.ass
+media/cover.html
+media/_video_tmp/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
