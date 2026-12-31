@@ -7,7 +7,7 @@ PawFund is a working, near-zero-cost digital fundraising system for PetFinder.my
 - **Live app (sandbox):** https://wangchenghaois.github.io/pawfund/ — or open [`app/index.html`](app/index.html) directly; it works offline on `file://`.
 - **Demo video (2:48):** https://youtu.be/ZVLceWn9cmw — also committed at [`media/pawfund_demo.mp4`](media/pawfund_demo.mp4).
 - **Public notebook:** https://www.kaggle.com/code/ylxs413/pawfund-small-moments-real-care-days — mirror at [`notebook/pawfund.ipynb`](notebook/pawfund.ipynb).
-- **Kaggle writeup:** [`docs/writeup.md`](docs/writeup.md) (1,456 words, limit 1,500).
+- **Kaggle writeup:** [`docs/writeup.md`](docs/writeup.md) — **1,435 words on Kaggle's counter** (limit 1,500; 1,456 local whitespace tokens). Submitted 2026-12-31: https://www.kaggle.com/competitions/petfinder-ai-fur-good/writeups/new-writeup-1798704043732
 
 ![PawFund cover](media/cover.png)
 

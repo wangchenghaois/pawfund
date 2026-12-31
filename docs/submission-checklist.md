@@ -1,6 +1,22 @@
 # Submission Checklist — from this folder to a Kaggle entry
 
-**Status at hand-off:** everything below is built, tested and ready. What remains needs your accounts/sessions: push the repo, deploy the live link, upload the video, and paste the writeup into Kaggle. Nothing public has been created from this environment yet.
+**Status: SUBMITTED on 2026-12-31.** Kaggle shows **“Submitted! You can make changes until the deadline (Mar 1, 2027 at 7:59 AM GMT+8).”** The entry remains editable and resubmittable until the final deadline.
+
+## Submission record (2026-12-31)
+
+| Item | Value |
+|---|---|
+| Kaggle Writeup | **Submitted** — `PawFund — Small moments, real care days` (Main Track) |
+| Writeup URL | https://www.kaggle.com/competitions/petfinder-ai-fur-good/writeups/new-writeup-1798704043732 |
+| Word count | **1,435** on Kaggle's counter (limit 1,500; 1,456 local whitespace tokens) |
+| Public notebook | https://www.kaggle.com/code/ylxs413/pawfund-small-moments-real-care-days (v2, public, 5m37s, 0 errors) |
+| Live app | https://wangchenghaois.github.io/pawfund/ |
+| Public GitHub repo | https://github.com/wangchenghaois/pawfund |
+| Demo video | https://youtu.be/ZVLceWn9cmw (2:48, YouTube) |
+| Media gallery | Card image + 8 titled screenshots (`01-care-moments`, `02-personalised-ask`, `04-sandbox-receipt`, `06-shelter-intake-live-score`, `07-shelter-ledger`, `09-model-lab-risk`, `10-next-ask-policy-ope`, `13-unit-economics`) + demo video |
+| Project links | Live app, GitHub repo, Kaggle notebook (all three inserted and persisted) |
+| License | Code MIT; docs/writeup CC BY 4.0 |
+| Pre-submit checks | `node tests/parity_test.js` 1,711 checks; `python tests/e2e_test.py` 84 checks |
 
 ## Key dates (check the competition page for any change)
 
@@ -20,7 +36,7 @@ Recommended internal deadline: **2027-02-14**, leaving two weeks for link/embed/
 - [ ] Open `app/index.html` in a browser; click through **Give → shelter → lab → money**; press **Reset demo**
 - [ ] Confirm `data/raw/` is **not** tracked by git (`.gitignore` excludes it) and no credentials/secrets are in the repo
 - [ ] Confirm `media/pawfund_demo.mp4` is 168.6 s (≤ 3:00) and plays with sound
-- [ ] Re-count words in `docs/writeup.md`: must be **≤ 1,500**. Current count: **1,469** (alnum tokens with Markdown stripped), including headings and the links line.
+- [x] Re-count words in `docs/writeup.md`: must be **≤ 1,500**. Current count: **1,435 on Kaggle's counter** (**1,456** local whitespace tokens), including headings and the links line.
 
 ## 1. Publish the GitHub repository
 
@@ -43,11 +59,11 @@ The commit author is taken from your local git config (`王成浩 <2941772117@qq
 
 The repo has 60 tracked files; `data/raw/` (the ~7 MB starter CSVs), `media/voice/`, `media/cover.html`, `media/_demo_titles.ass` and `media/demo_raw.webm` are git-ignored. The 25 MB demo video is committed directly so the repo link alone is enough for judges.
 
-- [ ] Repository is **public**
-- [ ] About box: description + live link; topics `kaggle`, `petfinder`, `machine-learning`, `fundraising`
-- [ ] **Licence:** code MIT (`LICENSE`), docs CC BY 4.0 (`NOTICE.md`) — required for winners, good practice now
-- [ ] Check the repo file list on GitHub: `app/`, `notebook/pawfund.ipynb`, `artifacts/`, `docs/`, `tests/`, `media/`, `scripts/`, `README.md`, `LICENSE`, `NOTICE.md` — **no `data/raw/`**
-- [ ] Copy the repo URL into `[GITHUB_URL]` in `docs/writeup.md`, `README.md` and this file
+- [x] Repository is **public**
+- [x] About box: description + live link; topics `kaggle`, `petfinder`, `machine-learning`, `fundraising`
+- [x] **Licence:** code MIT (`LICENSE`), docs CC BY 4.0 (`NOTICE.md`) — required for winners, good practice now
+- [x] Check the repo file list on GitHub: `app/`, `notebook/pawfund.ipynb`, `artifacts/`, `docs/`, `tests/`, `media/`, `scripts/`, `README.md`, `LICENSE`, `NOTICE.md` — **no `data/raw/`**
+- [x] Copy the repo URL into `[GITHUB_URL]` in `docs/writeup.md`, `README.md` and this file
 
 ## 2. Deploy the live app
 
@@ -63,17 +79,17 @@ The app is the `app/` folder and needs no build. Pick one:
 
 After deploying:
 
-- [ ] Open the live URL in a private/incognito window (no local state): hero loads, 8 pets, model runs
-- [ ] Run the key judge flow on the **live** URL: switch persona → open Ciku → virtual care → ask → checkout RM20 with top-up + PawPal → pay → receipt shows Ciku RM10 + overflow; Shelter → add a pet → live score; payout; download ledger; Model Lab simulator; Reset demo
+- [x] Open the live URL in a private/incognito window (no local state): hero loads, 8 pets, model runs
+- [x] Smoke-tested the **live** URL in a fresh headless Chrome context: loads with 0 console errors, pets (`Ciku`, `Mimi`) render, Care Moments / Shelter Console / Model Lab tabs open. Full 84-check E2E runs against `file://` (`tests/e2e_test.py`).
 - [ ] Check the URL works on a phone (optional but recommended — layout is responsive)
-- [ ] Put the URL in `[LIVE_DEMO_URL]` in the writeup, README, cover/links
+- [x] Put the URL in `[LIVE_DEMO_URL]` in the writeup, README, cover/links
 
 ## 3. Upload the demo video
 
-- [ ] Upload `media/pawfund_demo.mp4` to YouTube (title e.g. **PawFund — Small moments, real care days | PetFinder.my AI Fur Good 2027**; description: 2–3 lines + credit to PetFinder.my + "demo data synthetic, payments sandbox, models run in the browser")
-- [ ] Visibility **Public** or **Unlisted**; wait for HD (1080p) processing
-- [ ] Confirm audio plays and length shows **2:48**
-- [ ] Copy the video URL into `[VIDEO_URL]` in the writeup, README and demo script doc
+- [x] Upload `media/pawfund_demo.mp4` to YouTube (title e.g. **PawFund — Small moments, real care days | PetFinder.my AI Fur Good 2027**; description: 2–3 lines + credit to PetFinder.my + "demo data synthetic, payments sandbox, models run in the browser")
+- [x] Visibility **Public** or **Unlisted**; wait for HD (1080p) processing
+- [x] Confirm audio plays and length shows **2:48**
+- [x] Copy the video URL into `[VIDEO_URL]` in the writeup, README and demo script doc
 
 ## 4. Publish the Kaggle notebook
 
@@ -87,8 +103,8 @@ The executed notebook is `notebook/pawfund.ipynb` (33 cells, 0 errors, 4 figures
 6. Rename the notebook clearly, e.g. **PawFund — small moments, real care days (notebook)**.
 7. **Save Version → Save & Run All (Commit)**; wait for "Complete".
 8. In the notebook viewer set visibility **Public** (share icon → Public) and copy its URL. Confirm the output does not expose raw listings (it shows aggregate tables and synthetic parity vectors only).
-- [ ] Notebook is public, 0 errors, competition data attached
-- [ ] Copy URL into `[KAGGLE_NOTEBOOK_URL]`
+- [x] Notebook is public, 0 errors, competition data attached
+- [x] Copy URL into `[KAGGLE_NOTEBOOK_URL]`
 
 Optional: also upload `notebook/pawfund.ipynb` as a **Kaggle Dataset** or attach it to the writeup via the notebook link. Do not upload the raw `train.csv` as a public dataset.
 
@@ -115,10 +131,10 @@ Optional: also upload `notebook/pawfund.ipynb` as a **Kaggle Dataset** or attach
 6. **Team:** if competing with teammates, invite them and both accept **before 2027-02-21 23:59 UTC** (after that, teams cannot be merged/joined). Solo is fine — just do not join another team after the deadline.
 7. **Licence for winners:** keep the repo MIT and docs CC BY 4.0; ensure you own the rights to everything (all art is original inline SVG; TTS voice is synthetic; no third-party photos/music).
 8. **Submit** the writeup, then reload the competition page and confirm the entry appears as submitted. Take a screenshot of the confirmation page with the timestamp.
-- [ ] Submission status shows **Submitted** (not Draft)
-- [ ] Links in the writeup open in a private window
-- [ ] Word count ≤ 1,500
-- [ ] Media gallery shows cover + video + screenshots
+- [x] Submission status shows **Submitted** (not Draft)
+- [x] Links in the writeup open in a private window
+- [x] Word count ≤ 1,500
+- [x] Media gallery shows cover + video + screenshots
 
 ## 6. After submitting (until the deadline)
 
@@ -129,14 +145,14 @@ Optional: also upload `notebook/pawfund.ipynb` as a **Kaggle Dataset** or attach
 
 ## 7. Placeholder tracker
 
-Replace every bracketed placeholder before submission (find with `grep -rn "\[LIVE_DEMO_URL\]\|\[GITHUB_URL\]\|\[VIDEO_URL\]\|\[KAGGLE_NOTEBOOK_URL\]" .`):
+All placeholders were resolved before submission (verified with `grep -rn "\[LIVE_DEMO_URL\]\|\[GITHUB_URL\]\|\[VIDEO_URL\]\|\[KAGGLE_NOTEBOOK_URL\]" .`):
 
-| Placeholder | Where | Value to paste |
+| Placeholder | Where | Value used |
 |---|---|---|
-| `[LIVE_DEMO_URL]` | `docs/writeup.md`, `README.md`, this file | Netlify/Vercel/Pages URL |
-| `[GITHUB_URL]` | `docs/writeup.md`, this file | `https://github.com/<you>/pawfund` |
-| `[VIDEO_URL]` | `docs/writeup.md`, `README.md`, `docs/demo-video.md` | YouTube link |
-| `[KAGGLE_NOTEBOOK_URL]` | `README.md`, this file | Public notebook URL |
+| `[LIVE_DEMO_URL]` | `docs/writeup.md`, `README.md`, this file | https://wangchenghaois.github.io/pawfund/ |
+| `[GITHUB_URL]` | `docs/writeup.md`, this file | https://github.com/wangchenghaois/pawfund |
+| `[VIDEO_URL]` | `docs/writeup.md`, `README.md`, `docs/demo-video.md` | https://youtu.be/ZVLceWn9cmw |
+| `[KAGGLE_NOTEBOOK_URL]` | `README.md`, this file | https://www.kaggle.com/code/ylxs413/pawfund-small-moments-real-care-days |
 
 ## 8. Files judges will look at (sanity map)
 
@@ -148,8 +164,8 @@ Replace every bracketed placeholder before submission (find with `grep -rn "\[LI
 | Who pays / how money reaches PetFinder.my, shelters, rescuers | §Who pays of `docs/writeup.md`; `docs/money-flow.md`; Money page flow diagram |
 | Simulated payment / sponsor mechanisms | `docs/money-flow.md` §3–§7; checkout + receipt + payout in app; Money page |
 | Hosting + inference per 1,000 active users vs funds raised | `docs/cost-model.md`; Money page scenario cards; notebook §4 |
-| Writeup ≤ 1,500 words | `docs/writeup.md` (1,469) |
-| Media: cover, screenshots, ≤ 3 min video | `media/cover.png`, `media/screenshots/`, `media/pawfund_demo.mp4` |
+| Writeup ≤ 1,500 words | `docs/writeup.md` (1,435 on Kaggle; 1,456 local whitespace tokens) |
+| Media: cover, screenshots, ≤ 3 min video | `media/cover.png` / `media/cover-card.png`, `media/screenshots/`, `media/pawfund_demo.mp4` |
 | Public repo / open-source licence | MIT `LICENSE`, CC BY 4.0 `NOTICE.md`, `README.md` |
 | No secrets / no raw data redistribution | `.gitignore`; no credentials in repo; notebook exports aggregates only |
 | Pilot / feasibility / guardrails | `docs/pilot-plan.md`; Money page pilot and guardrails |
