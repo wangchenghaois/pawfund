@@ -51,15 +51,15 @@ PawFund ships two small models. Both are exported as plain coefficients and run 
 
 | Model | ROC-AUC | PR-AUC | Brier | Log loss | ECE (10 bins) |
 |---|---|---|---|---|---|
-| Prevalence baseline | 0.4623 | 0.2638 | 0.2020 | 0.5941 | 0.0318 |
-| Logistic, tabular only | 0.7450 | 0.5301 | 0.1703 | 0.5151 | 0.0179 |
-| **Logistic + TF-IDF (deployed)** | **0.7525** | **0.5416** | **0.1682** | **0.5092** | **0.0111** |
-| HistGradientBoosting benchmark | 0.7428 | 0.5315 | 0.1710 | 0.5178 | 0.0237 |
-| 70/30 blend check (not deployed) | 0.7571 | 0.5499 | 0.1666 | 0.5049 | 0.0101 |
+| Prevalence baseline | 0.4732 | 0.2673 | 0.2018 | 0.5934 | 0.0219 |
+| Logistic, tabular only | 0.7444 | 0.5287 | 0.1706 | 0.5158 | 0.0143 |
+| **Logistic + TF-IDF (deployed)** | **0.7519** | **0.5408** | **0.1685** | **0.5097** | **0.0095** |
+| HistGradientBoosting benchmark | 0.7468 | 0.5345 | 0.1700 | 0.5144 | 0.0219 |
+| 70/30 blend check (not deployed) | 0.7583 | 0.5499 | 0.1665 | 0.5042 | 0.0099 |
 
-The deployed linear model is within ~0.005 AUC of the blend while staying a single sparse linear model that can be shipped as coefficients and explained to a donor. It beats the gradient-boosting benchmark on every probability metric.
+The deployed linear model is within ~0.006 AUC of the blend while staying a single sparse linear model that can be shipped as coefficients and explained to a donor. It beats the gradient-boosting benchmark on every probability metric.
 
-**Calibration.** Reliability deciles from 5% predicted / 4.9% observed up to 69.7% predicted / 64.9% observed; ECE 1.1%. The highest decile is slightly optimistic (~4.8 points), so high-risk scores are shown as bands, not precise guarantees.
+**Calibration.** Reliability deciles from 5.1% predicted / 5.2% observed up to 69.8% predicted / 64.9% observed; ECE 0.95%. The highest decile is slightly optimistic (~4.9 points), so high-risk scores are shown as bands, not precise guarantees.
 
 **Risk bands (from out-of-fold scores):**
 
@@ -73,13 +73,13 @@ The deployed linear model is within ~0.005 AUC of the blend while staying a sing
 
 | Capacity | Risk cutoff | Precision | Recall | Lift vs base rate |
 |---|---|---|---|---|
-| Top 5% | 0.676 | 71.4% | 12.7% | 2.55× |
-| Top 10% | 0.580 | 64.8% | 23.2% | 2.32× |
-| Top 15% | 0.509 | 61.2% | 32.8% | 2.19× |
-| **Top 20%** | **0.452** | **58.2%** | **41.6%** | **2.08×** |
-| Top 30% | 0.362 | 52.3% | 56.0% | 1.87× |
+| Top 5% | 0.679 | 71.2% | 12.7% | 2.54× |
+| Top 10% | 0.581 | 64.9% | 23.2% | 2.32× |
+| Top 15% | 0.512 | 60.9% | 32.6% | 2.17× |
+| **Top 20%** | **0.452** | **58.0%** | **41.5%** | **2.07×** |
+| Top 30% | 0.359 | 51.6% | 55.3% | 1.84× |
 
-**Error slices** (out-of-fold): cats AUC 0.741 (n=6,861), dogs 0.761 (n=8,132); age `<3m` 0.714 (n=5,986), `3–11m` 0.707 (n=5,258), `1–3y` 0.721 (n=2,858), `4–6y` 0.765 (n=648), `7y+` 0.712 (n=243); free-fee 0.750 (n=12,663), paid-fee 0.763 (n=2,330). Small slices have wider uncertainty; the full table is in `artifacts/error_analysis.csv`.
+**Error slices** (out-of-fold): cats AUC 0.739 (n=6,861), dogs 0.761 (n=8,132); age `<3m` 0.714 (n=5,986), `3–11m` 0.703 (n=5,258), `1–3y` 0.718 (n=2,858), `4–6y` 0.764 (n=648), `7y+` 0.711 (n=243); free-fee 0.750 (n=12,663), paid-fee 0.760 (n=2,330). Small slices have wider uncertainty; the full table is in `artifacts/error_analysis.csv`.
 
 ### Interpretability
 
@@ -171,6 +171,6 @@ Track net per eligible moment, take rate by ask amount, override rate, refund/ch
 ## Reproducibility and parity
 
 - All random seeds, simulator parameters and model settings are in `notebook/pawfund_notebook.py` / `notebook/pawfund.ipynb`.
-- The JavaScript engine is checked against Python on exported synthetic vectors: **1,711 checks pass**; max absolute difference 3.99e-9 (risk) and 4.91e-9 (donor); 540-profile donor grid agrees on the chosen ask.
+- The JavaScript engine is checked against Python on exported synthetic vectors: **1,711 checks pass**; max absolute difference 4.40e-9 (risk) and 4.91e-9 (donor); 540-profile donor grid agrees on the chosen ask.
 - No raw dataset rows, photos or descriptions are exported to `app/`. Parity vectors are synthetic.
 - Run `node tests/parity_test.js` and `python tests/e2e_test.py` after any change to `models.js`, `engine.js` or payment logic.

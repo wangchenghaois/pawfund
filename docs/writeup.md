@@ -2,7 +2,7 @@
 
 **A working, near-zero-cost fundraising layer that turns everyday pet-lover moments into small, verified gifts for the rescue pets most likely to be overlooked.**
 
-> Links to fill in before publishing: live app `[LIVE_DEMO_URL]` · code `[GITHUB_URL]` · demo video `[VIDEO_URL]` (under 3 minutes)
+> Links: live app https://wangchenghaois.github.io/pawfund/ · code https://github.com/wangchenghaois/pawfund · notebook https://www.kaggle.com/code/ylxs413/pawfund-small-moments-real-care-days · demo video https://youtu.be/ZVLceWn9cmw (2:48)
 
 ## The problem
 
@@ -10,20 +10,20 @@ Rescue pets that stay unadopted for more than 100 days keep accumulating food, m
 
 ## The product
 
-PawFund is a static web app with four surfaces, all testable offline in a browser with no sign-up:
+PawFund is a static web app with four surfaces, all testable offline with no sign-up:
 
-- **Care Moments** (supporter): virtual care, a short quiz, sharing a story or favouriting a pet. Each moment ends in a personalised small ask (RM5–50), a short "why this ask?" explanation, a sandbox checkout (FPX or card, optional fee top-up, optional monthly PawPal) and a receipt showing gift, fee, net and care days.
+- **Care Moments** (supporter): virtual care, a short quiz, sharing a story or favouriting a pet. Each moment ends in a personalised small ask (RM5–50), an explanation, a sandbox checkout (FPX or card, optional fee top-up, optional monthly PawPal) and a receipt showing gift, fee, net and care days.
 - **Shelter Console**: a fresh intake form is scored live by the deployed model, given a suggested care-day goal, added to the priority queue and public grid, then tracked through a donation ledger, simulated payouts and CSV export. A Pro batch-scoring preview is included.
 - **Model Lab**: validation metrics, calibration, review-capacity table, error slices, risk drivers, off-policy evaluation and an interactive next-ask simulator.
 - **Money flow**: who pays, the unit economics, an eight-week pilot and guardrails.
 
-Every demo pet, shelter, gift, payout and donor profile is synthetic and labelled as such. No raw PetFinder.my rows or photos are shipped to the browser and the app never calls PetFinder.my.
+Every demo pet, shelter, gift, payout and donor is synthetic and labelled. No raw PetFinder.my rows or photos are shipped to the browser and the app never calls PetFinder.my.
 
 ## Who pays, and how money reaches shelters
 
-The **donor pays** the gift and, optionally, a top-up that covers the processing fee. The **payment provider charges** the only mandatory deduction: about 80% FPX at RM1.25 + 8% SST = RM1.35 flat, and 20% cards at 1.8% + 8% SST; an international card would cost more, which is why FPX is the default. **PawFund takes RM0 from gifts.**
+The **donor pays** the gift and, optionally, a top-up that covers the processing fee. The **payment provider charges** the only mandatory deduction: about 80% FPX at RM1.25 + 8% SST = RM1.35 flat, and 20% cards at 1.8% + 8% SST; international cards cost more, so FPX is the default. **PawFund takes RM0 from gifts.**
 
-In this prototype checkout, receipts, PawPal renewals and shelter payouts are **simulated** in browser storage; no real money moves and no card data is collected. In production the same flow uses a licensed payment gateway with split or scheduled payouts to **verified shelter/rescuer bank accounts**. PetFinder.my is the distribution and trust partner — it verifies shelters, hosts the entry point and receives monthly impact reports — not a payment intermediary. A gift that exceeds a campaign goal overflows first to the next-priority open campaign in the same shelter, then the global queue; the receipt shows every split. If every campaign is funded, the remainder is parked on that shelter's care fund.
+In this prototype, checkout, receipts, PawPal renewals and payouts are **simulated** in browser storage; no real money moves and no card data is collected. In production the same flow uses a licensed payment gateway with split or scheduled payouts to **verified shelter/rescuer bank accounts**. PetFinder.my is the distribution and trust partner — verifying shelters, hosting the entry point and receiving monthly impact reports — not a payment intermediary. A gift that exceeds a campaign goal overflows first to the next-priority open campaign in the same shelter, then the global queue; the receipt shows every split. If every campaign is funded, the remainder is parked on that shelter's care fund.
 
 PawFund's own running costs (about RM25 a month per 1,000 active users) are sponsored during the pilot and afterwards covered by an optional shelter **Pro** tool (target RM39 a month for batch scoring and exports) plus CSR sponsorship. Gifts are never used to pay for hosting. Production onboarding needs a gateway agreement, KYC on shelters and rescuers, payout verification, a ledger reconciliation process and human review of anomalies.
 
@@ -31,7 +31,7 @@ PawFund's own running costs (about RM25 a month per 1,000 active users) are spon
 
 Using PetFinder.my's Adoption Prediction starter data (14,993 listings, 5,595 rescuers), I define the target as `AdoptionSpeed == 4` (not adopted after 100 days; base rate 28.0%). Because listings from one rescuer share conditions and audiences, I validate with **5-fold GroupKFold by `RescuerID`**; every validation pet comes from an unseen rescuer.
 
-Features are profile fields (species, age, breed, gender, colour count, maturity, fur, vaccination/deworming/sterilisation, health, quantity, fee, state, photos, videos, name), engineered text statistics and TF-IDF word 1–2 grams over descriptions. The deployed model is a single sparse **logistic regression with TF-IDF** (C = 0.25, 20k features), chosen for calibration, interpretability and tiny browser footprint. Out-of-fold results: **ROC-AUC 0.7525, PR-AUC 0.5416, Brier 0.1682, log loss 0.5092, ECE 0.0111**. A tabular-only model scores AUC 0.7450, a histogram gradient-boosting benchmark 0.7428 and a 70/30 blend 0.7571 — the linear model is within 0.005 AUC of the blend while staying explainable. Calibration deciles track observed rates closely. If a shelter can feature only the **top 20%**, the model catches **41.6%** of future long-stay pets at 58.2% precision, 2.08× the base rate.
+Features are profile fields (species, age, breed, gender, colour count, maturity, fur, vaccination/deworming/sterilisation, health, quantity, fee, state, photos, videos, name), engineered text statistics and TF-IDF word 1–2 grams over descriptions. The deployed model is a single sparse **logistic regression with TF-IDF** (C = 0.25, 20k features), chosen for calibration, interpretability and tiny browser footprint. Out-of-fold results: **ROC-AUC 0.7519, PR-AUC 0.5408, Brier 0.1685, log loss 0.5097, ECE 0.0095**. A tabular-only model scores AUC 0.7444, a histogram gradient-boosting benchmark 0.7468 and a 70/30 blend 0.7583 — the linear model is within 0.007 AUC of the blend while staying explainable. Calibration deciles track observed rates closely. If a shelter can feature only the **top 20%**, the model catches **41.5%** of future long-stay pets at 58.0% precision, 2.07× the base rate.
 
 The score powers the app's "why this score?" drivers and the priority queue. It is a prioritisation aid, not a diagnosis or an adoption guarantee; the biggest associations are age, special health needs, fees and urgent/medical language, while more photos and vaccinated/sterilised status lower risk. These are historical associations, not instructions to stuff keywords.
 
@@ -55,7 +55,7 @@ Costs scale sublinearly: 10,000 MAU is budgeted at RM50.40/month (RM5.04 per 1,0
 
 ## Validation and what judges can test
 
-The public notebook reproduces both models end-to-end from the starter data in a few CPU minutes. The app's JavaScript engine is tested against Python predictions: **1,711 checks pass**, maximum risk difference 3.99e-9 and donor 4.91e-9. A **84-check browser E2E test** drives the real UI on `file://` with zero console errors: switching personas, making gifts, fee top-up, PawPal, overflow, receipts, shelter intake with fresh inputs, payouts, CSV export, batch scoring and reset.
+The public notebook reproduces both models end-to-end from the starter data in a few CPU minutes. The app's JavaScript engine is tested against Python predictions: **1,711 checks pass**, maximum risk difference 4.40e-9 and donor 4.91e-9. A **84-check browser E2E test** drives the real UI on `file://` with zero console errors: switching personas, making gifts, fee top-up, PawPal, overflow, receipts, shelter intake with fresh inputs, payouts, CSV export, batch scoring and reset.
 
 Try a fresh pet in **Shelter Console** (score, goal, queue appear immediately), move the sliders in **Model Lab**, then give RM20 to Ciku — whose goal needs RM10 — and watch RM10 overflow to Mimi with a receipt showing RM18.65 net after the RM1.35 FPX fee. Everything is reversible with Reset demo.
 

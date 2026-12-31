@@ -4,10 +4,10 @@
 
 PawFund is a working, near-zero-cost digital fundraising system for PetFinder.my, shelters and rescuers. It turns everyday pet-lover micro-interactions — virtual care, a quiz, a shared story, a favourite — into small, verified gifts for the rescue pets a machine-learning model says are most likely to be overlooked, and asks each supporter for the amount that fits them.
 
-- **Live app (sandbox):** `[LIVE_DEMO_URL]` — or open [`app/index.html`](app/index.html) directly; it works offline on `file://`.
-- **Demo video (≤ 3 min):** [`media/pawfund_demo.mp4`](media/pawfund_demo.mp4) — `[VIDEO_URL]` once uploaded.
-- **Public notebook:** [`notebook/pawfund.ipynb`](notebook/pawfund.ipynb) — `[KAGGLE_NOTEBOOK_URL]` once published.
-- **Kaggle writeup:** [`docs/writeup.md`](docs/writeup.md) (1,469 words, limit 1,500).
+- **Live app (sandbox):** https://wangchenghaois.github.io/pawfund/ — or open [`app/index.html`](app/index.html) directly; it works offline on `file://`.
+- **Demo video (2:48):** https://youtu.be/ZVLceWn9cmw — also committed at [`media/pawfund_demo.mp4`](media/pawfund_demo.mp4).
+- **Public notebook:** https://www.kaggle.com/code/ylxs413/pawfund-small-moments-real-care-days — mirror at [`notebook/pawfund.ipynb`](notebook/pawfund.ipynb).
+- **Kaggle writeup:** [`docs/writeup.md`](docs/writeup.md) (1,456 words, limit 1,500).
 
 ![PawFund cover](media/cover.png)
 
@@ -39,12 +39,13 @@ There is no build step, no backend, no sign-up, no network request. State lives 
 
 The app is the `app/` folder. Any static host works:
 
+Live app: https://wangchenghaois.github.io/pawfund/ (GitHub Pages, deployed by [`.github/workflows/pages.yml`](.github/workflows/pages.yml)). Video: https://youtu.be/ZVLceWn9cmw. The other hosts below are alternatives if you ever want a custom domain:
+
 - **Netlify:** import the repository — [`netlify.toml`](netlify.toml) already sets `publish = "app"`.
 - **Vercel:** import the repository — [`vercel.json`](vercel.json) sets `outputDirectory` to `app`.
-- **GitHub Pages:** publish the `app/` folder (or run `npx gh-pages -d app` from the repo root).
 - **Cloudflare Pages:** build output directory `app`, no build command.
 
-Then replace `[LIVE_DEMO_URL]`, `[VIDEO_URL]`, `[KAGGLE_NOTEBOOK_URL]` and `[GITHUB_URL]` in the docs.
+The public Kaggle notebook is at https://www.kaggle.com/code/ylxs413/pawfund-small-moments-real-care-days. The numbers in the docs and the deployed app weights are synced to that Kaggle run (predictions may differ from a local re-run at the 1e-7 level due to solver variance).
 
 ## The two models
 
@@ -54,8 +55,8 @@ Then replace `[LIVE_DEMO_URL]`, `[VIDEO_URL]`, `[KAGGLE_NOTEBOOK_URL]` and `[GIT
 - **Data:** PetFinder.my Adoption Prediction starter `train.csv` — 14,993 listings, 5,595 rescuers.
 - **Validation:** 5-fold **GroupKFold by `RescuerID`** (out-of-fold metrics).
 - **Model:** logistic regression + TF-IDF word 1–2 grams (C = 0.25, 20k features, min_df = 4), one-hot categoricals and engineered numeric/text features. Exported as coefficients and re-implemented in vanilla JS.
-- **Results:** ROC-AUC **0.7525**, PR-AUC **0.5416**, Brier **0.1682**, log loss **0.5092**, ECE **0.0111**. Tabular-only logistic 0.7450 AUC; HistGradientBoosting 0.7428; 70/30 blend 0.7571 (not deployed).
-- **Use in product:** risk bands `Low < 0.280` (≈ base rate), `Watch < 0.452`, `High ≥ 0.452` (top 20%). Featuring the top 20% catches **41.6%** of future long-stay pets at 58.2% precision — 2.08× the base rate.
+- **Results:** ROC-AUC **0.7519**, PR-AUC **0.5408**, Brier **0.1685**, log loss **0.5097**, ECE **0.0095**. Tabular-only logistic 0.7444 AUC; HistGradientBoosting 0.7468; 70/30 blend 0.7583 (not deployed).
+- **Use in product:** risk bands `Low < 0.280` (≈ base rate), `Watch < 0.452`, `High ≥ 0.452` (top 20%). Featuring the top 20% catches **41.5%** of future long-stay pets at 58.0% precision — 2.07× the base rate.
 
 ### 2. Next-ask policy — documented synthetic donor log
 

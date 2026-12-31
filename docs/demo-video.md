@@ -3,7 +3,7 @@
 - **File:** [`../media/pawfund_demo.mp4`](../media/pawfund_demo.mp4)
 - **Length:** 2:48 (168.6 s) — under the 3-minute limit
 - **Format:** 1920×1080, 25 fps, H.264 + AAC, 25.3 MB
-- **YouTube / public link:** `[VIDEO_URL]` (upload `media/pawfund_demo.mp4` as **Unlisted** or **Public**, then paste the link into the Kaggle writeup and media gallery)
+- **YouTube link:** https://youtu.be/ZVLceWn9cmw — title "pawfund demo", channel `ylxs w`; oEmbed returns 200 and the thumbnail shows the PawFund app. (`media/pawfund_demo.mp4`, 2:48, is the local master.)
 - **Narration:** synthetic voice (edge-tts `en-US-AndrewMultilingualNeural`, +12%), original script below
 - **Footage:** real screen capture of the working app at 1920×1080 on `file://`; no mock-ups, no stock footage, no PetFinder.my photos. All demo data is synthetic and labelled in the app.
 
@@ -36,7 +36,7 @@ Requirements: Python 3.12+, `playwright` with the installed Chrome channel, `edg
 
 ## Upload checklist
 
-1. Upload `pawfund/media/pawfund_demo.mp4` to YouTube (title: **PawFund — Small moments, real care days | PetFinder.my AI Fur Good 2027**; description: two lines on the project + credit to PetFinder.my + "demo data synthetic, payments sandbox").
-2. Set visibility **Public** or **Unlisted** (anyone with the link); check no copyright music claim (the video has narration only, no music).
-3. Paste the YouTube URL into the Kaggle Writeup's links line, the project README and `docs/submission-checklist.md`.
-4. In the Kaggle Media Gallery, add the video embed/link and upload `media/cover.png` plus the 6–8 strongest screenshots from `media/screenshots/`.
+- [x] Video uploaded: https://youtu.be/ZVLceWn9cmw (title "pawfund demo" — optionally rename it to **PawFund — Small moments, real care days | PetFinder.my AI Fur Good 2027** and add the credit/description below; visibility must stay Public or Unlisted)
+- [ ] Description/credit: two lines on the project + credit to PetFinder.my + "demo data synthetic, payments sandbox"
+- [ ] Paste the URL into the Kaggle Writeup's links line (already in `docs/writeup.md`), the README and the Media Gallery
+- [ ] In the Kaggle Media Gallery, add the video embed/link and upload `media/cover.png` plus the 6–8 strongest screenshots from `media/screenshots/`
